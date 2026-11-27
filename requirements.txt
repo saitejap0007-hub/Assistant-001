@@ -1,0 +1,8 @@
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+python-multipart>=0.0.6
+
+# Optional: needed only for microphone wake-word detection in voice_service.py
+# SpeechRecognition>=3.10.0
+# pyaudio>=0.2.14

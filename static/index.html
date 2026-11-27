@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Assistant - Version 0001</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Marked.js for fast markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">01</div>
+          <div>
+            <div class="brand-title">Smart Assistant</div>
+          </div>
+        </div>
+        <span class="brand-version">v0001</span>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="btnNewChat" class="btn-new-chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          New Chat
+        </button>
+      </div>
+
+      <div class="chat-list-container">
+        <div class="chat-list-label">Conversations</div>
+        <div id="chatList">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btnOpenDocs" class="footer-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          Knowledge Base (RAG)
+        </button>
+        <button id="btnOpenSettings" class="footer-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          System & Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="main-chat">
+      <!-- Top Header -->
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="status-badge" id="statusBadge">
+            <span class="status-dot offline" id="statusDot"></span>
+            <span id="statusText">Checking Engine...</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <!-- Voice Mode Toggle (Wake word: Hey Jarvis) -->
+          <button id="btnVoiceToggle" class="btn-voice-toggle" title="Click to enable/disable Voice Mode (Wake word: hey jarvis)">
+            <svg id="voiceIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+            <span id="voiceToggleLabel">Voice: OFF</span>
+          </button>
+
+          <!-- Voice Speaker Mute/Unmute -->
+          <button id="btnVoiceMute" class="tool-icon-btn" title="Toggle Assistant Voice Spoken Feedback">
+            <svg id="iconSpeakerOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="iconSpeakerOff" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <!-- Persona Selector -->
+          <select id="personaSelector" class="select-control" title="Choose Assistant Persona">
+            <option value="general">🧠 General Companion</option>
+            <option value="coding">💻 Software Architect</option>
+            <option value="researcher">📊 Research Analyst</option>
+            <option value="concise">⚡ Concise Executive</option>
+          </select>
+
+          <!-- Model Selector -->
+          <select id="modelSelector" class="select-control" title="Choose Active Model">
+            <option value="Built-in Offline Engine (v0001)">Built-in Offline Engine (v0001)</option>
+          </select>
+
+          <!-- Export Chat -->
+          <button id="btnExport" class="tool-icon-btn" title="Export Chat as Markdown">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Voice Activation Banner -->
+      <div id="voiceActiveBanner" class="voice-banner" style="display: none;">
+        <div class="voice-indicator-dot" id="voiceIndicatorDot"></div>
+        <div class="voice-wave-bars" id="voiceWaveBars">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span id="voiceBannerText">Listening for "hey jarvis"...</span>
+        <span class="voice-hint">Say "go to sleep" to pause</span>
+      </div>
+
+      <!-- Messages View -->
+      <div id="messagesContainer" class="messages-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Bottom Chat Input Panel -->
+      <div class="input-panel">
+        <div class="input-box-wrapper">
+          <textarea 
+            id="chatInput" 
+            class="chat-input" 
+            placeholder="Type your message, brainstorm an idea, or ask a question..." 
+            rows="1"
+          ></textarea>
+          
+          <div class="input-actions-bar">
+            <div class="input-left-tools">
+              <label for="fileUploadInput" class="tool-icon-btn" title="Attach file to Local Knowledge Base">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                </svg>
+              </label>
+              <input type="file" id="fileUploadInput" style="display: none;" accept=".txt,.md,.py,.js,.html,.json,.csv,.sql">
+
+              <button type="button" id="btnMicInput" class="tool-icon-btn mic-input-btn" title="Click to speak (Voice Command)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+              </button>
+              
+              <span id="attachedDocNotification" style="font-size: 11.5px; color: var(--accent); display: none;"></span>
+            </div>
+
+            <button id="btnSend" class="btn-send" title="Send Message">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="input-disclaimer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          100% On-Device & Offline &bull; Stored in Local SQLite &bull; Zero Cloud Leakage
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Knowledge Base Modal (Offline RAG) -->
+  <div id="docsModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Local Knowledge Base (Offline RAG)</div>
+        <button id="btnCloseDocsModal" class="btn-modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 14px;">
+          Add text, markdown, or code files. Your assistant searches these documents locally when answering your queries.
+        </p>
+
+        <div id="dropzone" class="upload-dropzone">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.8" style="margin-bottom: 8px;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <div style="font-size: 13.5px; font-weight: 500; color: var(--text-primary);">Click or drag files here to index</div>
+          <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Supports .txt, .md, .py, .js, .json, .csv</div>
+        </div>
+
+        <div style="margin-top: 18px; font-size: 12.5px; font-weight: 600; color: var(--text-primary);">Indexed Files</div>
+        <div id="docListContainer" class="doc-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & System Modal -->
+  <div id="settingsModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Smart Assistant Settings (v0001)</div>
+        <button id="btnCloseSettingsModal" class="btn-modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div>
+            <div style="font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Active Database</div>
+            <div id="dbPathDisplay" style="font-size: 12.5px; font-family: var(--font-mono); color: var(--text-secondary); background: var(--bg-surface); padding: 8px 10px; border-radius: 6px; margin-top: 4px; word-break: break-all;">
+              data/assistant.db
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Ollama Status</div>
+            <div id="ollamaStatusDetail" style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;">
+              Checking...
+            </div>
+          </div>
+
+          <div style="background-color: var(--bg-surface); border: 1px solid var(--border-color); padding: 12px; border-radius: 8px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">How to add full LLMs (Llama 3.2 / Qwen):</div>
+            <ol style="font-size: 12px; color: var(--text-secondary); padding-left: 18px; line-height: 1.6;">
+              <li>Install Ollama from <a href="https://ollama.com" target="_blank" style="color: var(--accent);">ollama.com</a>.</li>
+              <li>Run <code>ollama run llama3.2:3b</code> in your PowerShell.</li>
+              <li>Refresh this page, and the model will appear in the top selector automatically!</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Logic -->
+  <script src="/static/app.js"></script>
+</body>
+</html>
